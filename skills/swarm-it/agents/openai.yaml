@@ -1,0 +1,4 @@
+interface:
+  display_name: "Swarm It"
+  short_description: "Build competing versions in isolated Git worktrees"
+  default_prompt: "Use $swarm-it to build three distinct versions of this feature and test each one."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Show Me"
+  short_description: "Compare tested variants and apply your pick"
+  default_prompt: "Use $show-me to compare the current variants side by side before I pick one."

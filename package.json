@@ -1,0 +1,12 @@
+{
+	"name": "xqc-mode",
+	"private": true,
+	"type": "module",
+	"description": "Compare competing builds and replay the bugs you caught on screen.",
+	"engines": { "node": ">=20" },
+	"scripts": {
+		"demo": "node demo/run.mjs",
+		"test": "node --test test/*.test.mjs"
+	},
+	"license": "MIT"
+}

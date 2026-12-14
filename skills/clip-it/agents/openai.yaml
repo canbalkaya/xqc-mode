@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clip It"
+  short_description: "Turn a screen recording into verified bug fixes"
+  default_prompt: "Use $clip-it to reproduce the issues in this recording and verify each fix."
