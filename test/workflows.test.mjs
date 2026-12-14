@@ -172,3 +172,24 @@ test('clip keeps chronological issues, records failing then passing replay and r
 	assert.match(clip(['report', ledger]), /exit 1 → 0/)
 	assert.equal(JSON.parse(read(root, ledger))[1].after, undefined)
 })
+
+test('practice creates a clean isolated checkout with both skill copies and the original bug', t => {
+	const scratch = realpathSync(mkdtempSync(join(tmpdir(), 'xqc practice ')))
+	t.after(() => rmSync(scratch, { recursive: true, force: true }))
+	const entry = fileURLToPath(new URL('../demo/run.mjs', import.meta.url))
+	const root = execFileSync(process.execPath, [entry, '--practice'], {
+		cwd: scratch, encoding: 'utf8', env: { ...process.env, TMPDIR: scratch, TMP: scratch, TEMP: scratch }
+	}).trimEnd()
+	assert.ok(root.startsWith(join(scratch, 'xqc-mode-')))
+	assert.equal(execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }), '')
+	assert.ok(existsSync(join(root, 'claim.mp4')))
+	assert.equal(existsSync(join(root, 'claim.test.mjs')), false)
+	const balance = execFileSync(process.execPath, ['--input-type=module', '-e',
+		"import { claim } from './claim.mjs'; console.log(claim(120))"], { cwd: root, encoding: 'utf8' })
+	assert.equal(balance.trim(), '1120')
+	for (const host of ['.agents', '.claude']) {
+		const skill = join(root, host, 'skills', 'clip-it')
+		assert.ok(existsSync(join(skill, 'SKILL.md')))
+		assert.equal(read(skill, 'scripts/clip.mjs'), readFileSync(script('clip-it'), 'utf8'))
+	}
+})

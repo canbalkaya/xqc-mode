@@ -67,6 +67,30 @@ The demo creates a disposable Git repo with a double-award bug. It captures a fa
 1. [0:04] regression passed — One claim awards 1000 XP → One claim awards 500 XP
 ```
 
+## Try Clip It on a video
+
+Create a temporary project with the buggy reward logic, an [eight-second synthetic clip](demo/claim.mp4), and project-local copies of Clip It for Claude Code and Codex.
+
+```sh
+node demo/run.mjs --practice
+```
+
+Open the printed folder in your agent and send this prompt. In Codex, start it with `$clip-it`.
+
+```text
+/clip-it Watch claim.mp4. Find the bug, write a failing regression
+test, fix claim.mjs, and show me the before and after results.
+```
+
+If your agent needs an attachment, drag in `claim.mp4`. The sample includes the reward function and a silent video. You can check the fix in code without running a UI.
+
+<details>
+<summary>Check the result</summary>
+
+At 0:04, Claim raises the balance from 120 to 1,120 XP. The displayed reward is 500 XP, so the test should expect 620 XP. Run `node --test` in the practice folder to repeat the check once your agent has written the test.
+
+</details>
+
 ## What stays on your machine
 
 - A round starts at committed HEAD. Local edits and ignored dependencies stay in your original checkout. The helper refuses to apply if HEAD moved, an affected file has local changes, or the selected patch no longer matches its passing check.
